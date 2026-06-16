@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2 class="logo">
+        CertifyPro
+    </h2>
+
+    <a href="{% url 'dashboard' %}">
+        📊 Dashboard
+    </a>
+
+    <a href="{% url 'upload' %}">
+        📤 Upload Certificate
+    </a>
+
+    <a href="{% url 'verify' %}">
+        ✅ Verify Certificate
+    </a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+    <!-- Top Navbar -->
+
+    <div class="top-navbar">
+
+        <h1 class="page-title">
+            Welcome
+        </h1>
+
+        <div class="profile-box">
+            Admin
+        </div>
+
+    </div>
+
+    <!-- Stats -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>
+                Total Certificates
+            </h3>
+
+            <h1>
+                {{ certificates.count }}
+            </h1>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>
+                Verified Certificates
+            </h3>
+
+            <h1>
+                {{ certificates.count }}
+            </h1>
+
+        </div>
+
+    </div>
+
+    <!-- Certificates -->
+
+    <div class="dashboard-grid">
+
+        {% for certificate in certificates %}
+
+        <div class="cert-card">
+
+            <h3>
+                {{ certificate.student_name }}
+            </h3>
+
+            <p>
+                <strong>Course:</strong>
+                {{ certificate.course_name }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ certificate.issued_date }}
+            </p>
+
+            <p>
+                <strong>ID:</strong>
+                {{ certificate.unique_id }}
+            </p>
+
+            {% if certificate.qr_code %}
+            <img src="{{ certificate.qr_code.url }}"
+                 width="120">
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <div class="cert-card">
+
+            <h3>
+                No Certificates Uploaded
+            </h3>
+
+            <p>
+                Upload certificates to view
+                details here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Certificate</title>
+
+    <link rel="stylesheet"
+    href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2 class="logo">
+        CertifyPro
+    </h2>
+
+    <a href="{% url 'dashboard' %}">
+        📊 Dashboard
+    </a>
+
+    <a href="{% url 'upload' %}">
+        📤 Upload Certificate
+    </a>
+
+    <a href="{% url 'verify' %}">
+        ✅ Verify Certificate
+    </a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+    <div class="top-navbar">
+
+        <h1 class="page-title">
+            Upload Certificate
+        </h1>
+
+        <div class="profile-box">
+            Admin
+        </div>
+
+    </div>
+
+    <div class="form-box">
+
+        <h2 class="form-title">
+            Add New Certificate
+        </h2>
+
+        <form method="POST"
+        enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="btn">
+                Upload Certificate
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

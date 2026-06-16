@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Certificate</title>
+
+    <link rel="stylesheet"
+    href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2 class="logo">
+        CertifyPro
+    </h2>
+
+    <a href="{% url 'dashboard' %}">
+        📊 Dashboard
+    </a>
+
+    <a href="{% url 'upload' %}">
+        📤 Upload Certificate
+    </a>
+
+    <a href="{% url 'verify' %}">
+        ✅ Verify Certificate
+    </a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+    <div class="top-navbar">
+
+        <h1 class="page-title">
+            Verify Certificate
+        </h1>
+
+        <div class="profile-box">
+            Admin
+        </div>
+
+    </div>
+
+    <div class="form-box">
+
+        <h2 class="form-title">
+            Check Certificate
+        </h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="text"
+            name="unique_id"
+            placeholder="Enter Certificate ID"
+            required>
+
+            <button class="btn">
+                Verify Certificate
+            </button>
+
+        </form>
+
+        <br>
+
+        {% if result %}
+
+            {% if result == "fake" %}
+
+                <div class="fake">
+                    ❌ Fake Certificate Found
+                </div>
+
+            {% else %}
+
+                <div class="cert-card">
+
+                    <div class="valid">
+                        ✅ Valid Certificate
+                    </div>
+
+                    <br>
+
+                    <h2>
+                        {{ result.student_name }}
+                    </h2>
+
+                    <p>
+                        <strong>Course:</strong>
+                        {{ result.course_name }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ result.issued_date }}
+                    </p>
+
+                    <p>
+                        <strong>ID:</strong>
+                        {{ result.unique_id }}
+                    </p>
+
+                    {% if result.qr_code %}
+                    <img src="{{ result.qr_code.url }}"
+                         width="130">
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
